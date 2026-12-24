@@ -17,6 +17,7 @@ class MessageResource extends JsonResource
             'direction' => $this->direction,
             'type' => $this->type,
             'body' => $this->body,
+            'reply' => $this->reply(),
             'payload' => $this->payload,
             'status' => $this->status,
             'error' => $this->error,

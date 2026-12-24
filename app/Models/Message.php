@@ -34,6 +34,26 @@ class Message extends Model
         return $this->belongsTo(Conversation::class);
     }
 
+    /**
+     * Botón u opción de lista que ha pulsado el cliente, o null.
+     *
+     * @return array{id: ?string, title: ?string}|null
+     */
+    public function reply(): ?array
+    {
+        if ($this->direction !== self::IN) {
+            return null;
+        }
+
+        if ($this->type === 'button') { // botón de una plantilla
+            return ['id' => $this->payload['button']['payload'] ?? null, 'title' => $this->payload['button']['text'] ?? null];
+        }
+
+        $reply = $this->payload['interactive']['button_reply'] ?? $this->payload['interactive']['list_reply'] ?? null;
+
+        return $reply ? ['id' => $reply['id'] ?? null, 'title' => $reply['title'] ?? null] : null;
+    }
+
     public function applyStatus(string $status, ?array $error = null): bool
     {
         if ($this->status === 'failed') {
