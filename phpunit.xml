@@ -22,6 +22,8 @@
         <env name="APP_KEY" value="base64:IvSQ24mnrHkx+vjZpOeQDfX4jXJtZBPz8dYKV6dkR/s="/>
         <env name="META_APP_SECRET" value="test-app-secret"/>
         <env name="META_WEBHOOK_VERIFY_TOKEN" value="test-verify-token"/>
+        <env name="ANTHROPIC_API_KEY" value="test-anthropic-key" force="true"/>
+        <env name="BOT_AI_MODEL" value="claude-haiku-5-5" force="true"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="BROADCAST_CONNECTION" value="null"/>

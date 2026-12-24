@@ -129,6 +129,8 @@ class ProcessMetaWebhook implements ShouldQueue
             'contact' => ['id' => $from, 'name' => $conversation->contact->name],
             'message' => (new MessageResource($message))->resolve(),
         ]);
+
+        RunBot::for($account, $message);
     }
 
     private function applyStatus(Channel $channel, array $status): void

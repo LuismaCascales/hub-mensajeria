@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Resources\ConversationResource;
 use App\Http\Resources\MessageResource;
+use App\Models\Conversation;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -43,5 +44,29 @@ class ConversationController extends ApiController
         $this->conversation($this->account($request, $externalId), $conversation)->update(['unread_count' => 0]);
 
         return response()->json(['data' => ['unread_count' => 0]]);
+    }
+
+    /**
+     * Quién lleva la conversación: "human" calla al bot y "bot" se la devuelve.
+     * resume_after_hours: horas de silencio (por defecto, las de la cuenta; null = hasta nuevo aviso).
+     */
+    public function setMode(Request $request, string $externalId, int $conversation): ConversationResource
+    {
+        $data = $request->validate([
+            'mode' => ['required', 'in:bot,human'],
+            'resume_after_hours' => ['nullable', 'integer', 'min:1', 'max:720'],
+        ]);
+
+        $account = $this->account($request, $externalId);
+        $conversation = $this->conversation($account, $conversation);
+
+        if ($data['mode'] === Conversation::BOT) {
+            $conversation->resumeBot();
+        } else {
+            $default = $account->botSettings ? $account->botSettings->resume_after_hours : config('bot.resume_after_hours');
+            $conversation->pauseBot(array_key_exists('resume_after_hours', $data) ? $data['resume_after_hours'] : $default);
+        }
+
+        return new ConversationResource($conversation);
     }
 }

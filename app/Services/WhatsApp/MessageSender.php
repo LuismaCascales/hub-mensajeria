@@ -31,15 +31,26 @@ class MessageSender
     /** @throws OutsideCustomerWindowException|WhatsAppException */
     public function sendText(Conversation $conversation, string $text, string $sentBy, ?string $reference = null): Message
     {
-        if (! $conversation->isCustomerWindowOpen()) {
-            throw new OutsideCustomerWindowException(
-                'Han pasado más de 24 h desde el último mensaje del cliente: solo se pueden enviar plantillas aprobadas.'
-            );
-        }
+        $this->assertWindowOpen($conversation);
 
         return $this->dispatch($conversation, 'text', $text, [
             'type' => 'text',
             'text' => ['body' => $text, 'preview_url' => false],
+        ], $sentBy, $reference);
+    }
+
+    /**
+     * Texto con botones o con una lista de opciones (ver InteractiveMessage).
+     *
+     * @throws OutsideCustomerWindowException|WhatsAppException
+     */
+    public function sendInteractive(Conversation $conversation, array $interactive, string $sentBy, ?string $reference = null): Message
+    {
+        $this->assertWindowOpen($conversation);
+
+        return $this->dispatch($conversation, 'interactive', $interactive['body']['text'], [
+            'type' => 'interactive',
+            'interactive' => $interactive,
         ], $sentBy, $reference);
     }
 
@@ -65,6 +76,15 @@ class MessageSender
             'type' => 'template',
             'template' => $template,
         ], $sentBy, $reference);
+    }
+
+    private function assertWindowOpen(Conversation $conversation): void
+    {
+        if (! $conversation->isCustomerWindowOpen()) {
+            throw new OutsideCustomerWindowException(
+                'Han pasado más de 24 h desde el último mensaje del cliente: solo se pueden enviar plantillas aprobadas.'
+            );
+        }
     }
 
     private function dispatch(Conversation $conversation, string $type, ?string $body, array $payload, string $sentBy, ?string $reference): Message

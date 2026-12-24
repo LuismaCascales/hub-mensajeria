@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Account extends Model
 {
@@ -28,6 +29,16 @@ class Account extends Model
     public function conversations(): HasMany
     {
         return $this->hasMany(Conversation::class);
+    }
+
+    public function botSettings(): HasOne
+    {
+        return $this->hasOne(BotSettings::class);
+    }
+
+    public function aiUsages(): HasMany
+    {
+        return $this->hasMany(AiUsage::class);
     }
 
     public function whatsappChannel(): ?Channel
