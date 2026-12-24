@@ -17,3 +17,35 @@ jobs:
       - run: composer install --no-interaction --prefer-dist --no-progress
       - run: ./vendor/bin/pint --test
       - run: php artisan test
+
+  # La misma suite sobre MySQL 8.4, la base de datos de producción.
+  tests-mysql:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: hub
+          MYSQL_ROOT_PASSWORD: solo-para-ci
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -psolo-para-ci"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      DB_CONNECTION: mysql
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_DATABASE: hub
+      DB_USERNAME: root
+      DB_PASSWORD: solo-para-ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql, mbstring, intl
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: php artisan test
+      - run: bash -n deploy/deploy.sh

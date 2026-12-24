@@ -4,6 +4,7 @@ namespace App\Jobs;
 
 use App\Models\Account;
 use App\Support\CrmWebhookSignature;
+use Illuminate\Contracts\Queue\ShouldBeEncrypted;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Http;
@@ -13,8 +14,10 @@ use RuntimeException;
 /**
  * Avisa a un CRM de algo que ha pasado en una de sus cuentas (mensaje
  * recibido, cambio de estado...). Reintenta si el CRM no responde 2xx.
+ *
+ * Va cifrado en la cola (Redis y failed_jobs) porque lleva el texto del mensaje.
  */
-class DeliverCrmWebhook implements ShouldQueue
+class DeliverCrmWebhook implements ShouldBeEncrypted, ShouldQueue
 {
     use Queueable;
 
