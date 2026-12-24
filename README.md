@@ -2,7 +2,7 @@
 
 Hub central de WhatsApp (e Instagram) para varios CRMs. Ver `CLAUDE.md` para
 la arquitectura, `docs/api.md` para integrar un CRM y `docs/meta-setup.md`
-para configurar Meta.
+para configurar Meta. Para ponerlo en producción, `docs/despliegue.md`.
 
 ## Desarrollo local
 

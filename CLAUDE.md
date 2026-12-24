@@ -46,5 +46,7 @@ número de WhatsApp. Laravel 13, PHP 8.3.
   `Http::preventStrayRequests()`). Todo cambio con tests.
 - Estilo: `./vendor/bin/pint`.
 - Nunca guardar tokens ni secretos en el repo ni mostrarlos en logs.
-- Despliegue: pendiente de elegir servidor (con root, en la UE, workers de
-  cola permanentes). Aún no hay producción.
+- Despliegue: guía en `docs/despliegue.md` (Hetzner + Ploi, MySQL, Redis) y
+  script `deploy/deploy.sh`. Aún no hay producción. Si añades una cola con
+  nombre propio, una variable de entorno o una tarea programada, actualiza la guía.
+- Jobs que lleven texto de mensajes o nombres: `ShouldBeEncrypted`.
