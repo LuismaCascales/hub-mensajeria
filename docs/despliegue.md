@@ -179,6 +179,8 @@ WEBHOOK_EVENTS_RETENTION_DAYS=30
   Configuración → Básica. Para el texto de verificación sirve `openssl rand -hex 32`.
 - `WEBHOOK_EVENTS_RETENTION_DAYS=30` borra a los 30 días la copia técnica de lo que
   envía Meta. Los mensajes de la bandeja **no** se borran. Con `0` no se borra nada.
+- Cuando se incorpore el bot, añade `ANTHROPIC_API_KEY` (de platform.claude.com) para que
+  responda con IA. Sin ella solo usa menús y palabras clave.
 - `META_GRAPH_VERSION`: Meta retira la v24.0 el 18-02-2028.
 - **Si cambias el `.env` más adelante, vuelve a desplegar**: hasta entonces no se aplica.
 
